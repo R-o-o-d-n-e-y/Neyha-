@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À ma chère Neyha ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #2b1810 0%, #120906 70%, #080402 100%);
+      color: #3a2312;
+      font-family: 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 80px 20px 60px;
+      position: relative;
+    }
+
+    /* Lueur douce en arrière-plan */
+    .candle-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 650px;
+      height: 650px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 185, 130, 0.16) 0%, rgba(255, 120, 90, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+      animation: flicker 4s infinite alternate ease-in-out;
+      z-index: 1;
+    }
+
+    @keyframes flicker {
+      0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.85; }
+      50% { transform: translate(-50%, -50%) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.98); opacity: 0.9; }
+    }
+
+    /* Barre d'outils en haut à droite */
+    .toolbar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 10px;
+      z-index: 50;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      background: rgba(45, 24, 14, 0.85);
+      color: #f3e2c7;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn:hover {
+      background: rgba(82, 43, 24, 0.95);
+      border-color: #e6b86a;
+      transform: translateY(-1px);
+    }
+
+    /* En-tête d'invitation */
+    .header-hint {
+      text-align: center;
+      margin-bottom: 24px;
+      z-index: 10;
+      transition: opacity 0.6s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .header-hint h1 {
+      font-family: 'Apple Chancery', 'Snell Roundhand', 'Brush Script MT', cursive;
+      font-size: 2.85rem;
+      color: #f8dfc0;
+      font-weight: normal;
+      font-style: italic;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .header-hint p {
+      font-family: 'Snell Roundhand', 'Apple Chancery', cursive;
+      font-size: 1.25rem;
+      color: #f4c6d6;
+      font-style: italic;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Conteneur du parchemin */
+    .scroll-wrapper {
+      width: 100%;
+      max-width: 720px;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Rouleaux en bois (haut et bas) */
+    .wooden-rod {
+      width: 106%;
+      height: 28px;
+      background: linear-gradient(180deg, #5c3317 0%, #3b1e0b 45%, #241004 100%);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75), inset 0 2px 4px rgba(255, 210, 160, 0.25);
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wooden-rod::before,
+    .wooden-rod::after {
+      content: "";
+      width: 22px;
+      height: 36px;
+      background: radial-gradient(circle at 30% 30%, #d4a359, #7a4b1e 70%, #3b1e0b 100%);
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .wooden-rod::before { margin-left: -10px; }
+    .wooden-rod::after { margin-right: -10px; }
+
+    /* Papier parchemin */
+    .parchment-body {
+      width: 96%;
+      background:
+        radial-gradient(ellipse at top left, rgba(255, 248, 230, 0.72), transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(235, 165, 185, 0.25), transparent 60%),
+        linear-gradient(180deg, #f7e8ce 0%, #efd5ab 50%, #e4c493 100%);
+      box-shadow:
+        inset 0 0 45px rgba(139, 90, 43, 0.45),
+        inset 0 15px 20px -10px rgba(45, 22, 6, 0.5),
+        inset 0 -15px 20px -10px rgba(45, 22, 6, 0.5),
+        0 20px 50px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid #c79f63;
+      border-right: 1px solid #c79f63;
+      overflow: hidden;
+      max-height: 22px;
+      transition: max-height 1.8s cubic-bezier(0.22, 1, 0.36, 1), padding 1.2s ease;
+      padding: 0 48px;
+      position: relative;
+    }
+
+    .scroll-wrapper.open .parchment-body {
+      max-height: 8500px;
+      padding: 52px 48px 60px;
+    }
+
+    .top-ribbon {
+      text-align: center;
+      font-size: 1.45rem;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Sceau de cire rouge */
+    .wax-seal-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.6s ease;
+    }
+
+    .wax-seal-container:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .scroll-wrapper.open .wax-seal-container {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    .wax-seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c92a2a, #8a1111 65%, #520707 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.75),
+        inset 0 3px 6px rgba(255, 160, 160, 0.45),
+        inset 0 -4px 8px rgba(40, 0, 0, 0.7);
+      border: 4px solid #750d0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Image découpée en forme de cœur au centre du sceau */
+    .seal-heart-img {
+      width: 62px;
+      height: 58px;
+      object-fit: cover;
+      object-position: center top;
+      clip-path: path("M31 55 C31 55 3.5 37 3.5 17.5 C3.5 8 11 2.5 19 2.5 C24.5 2.5 28.8 5.5 31 9.8 C33.2 5.5 37.5 2.5 43 2.5 C51 2.5 58.5 8 58.5 17.5 C58.5 37 31 55 31 55 Z");
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Contenu de la lettre manuscrite */
+    .letter-content {
+      opacity: 0;
+      transition: opacity 1s ease 0.5s;
+    }
+
+    .scroll-wrapper.open .letter-content {
+      opacity: 1;
+    }
+
+    .letter-date {
+      text-align: right;
+      font-family: 'Snell Roundhand', 'Apple Chancery', cursive;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #6e4726;
+      margin-bottom: 20px;
+    }
+
+    .letter-salutation {
+      font-family: 'Apple Chancery', 'Snell Roundhand', cursive;
+      font-style: italic;
+      font-size: 2.5rem;
+      color: #4a250c;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .letter-body p {
+      font-family: 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', cursive;
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.78;
+      color: #2f1808;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .letter-body p:first-of-type::first-letter {
+      float: left;
+      font-family: 'Apple Chancery', 'Snell Roundhand', cursive;
+      font-style: italic;
+      font-size: 4.3rem;
+      line-height: 0.85;
+      padding-right: 12px;
+      padding-top: 5px;
+      color: #b51f38;
+    }
+
+    .cute-divider {
+      text-align: center;
+      font-size: 1.35rem;
+      letter-spacing: 6px;
+      margin: 14px 0 22px;
+    }
+
+    .letter-closing {
+      margin-top: 28px;
+      text-align: right;
+    }
+
+    .letter-closing p {
+      font-family: 'Snell Roundhand', 'Apple Chancery', cursive;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #4a250c;
+      margin-bottom: 8px;
+    }
+
+    .letter-signature {
+      font-family: 'Apple Chancery', 'Snell Roundhand', cursive;
+      font-style: italic;
+      font-size: 2.6rem;
+      color: #9e1932;
+      line-height: 1.2;
+    }
+
+    .ornament {
+      text-align: center;
+      color: #b84a6d;
+      font-size: 1.35rem;
+      margin: 24px 0 8px;
+      letter-spacing: 6px;
+    }
+
+    /* Fenêtre modale réservée à toi après validation du code secret */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 2, 0.85);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #24130a;
+      border: 1px solid #8c5a2b;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      color: #f3e2c7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-box h2 {
+      font-family: Georgia, serif;
+      color: #f2d5a7;
+      margin-bottom: 18px;
+      font-size: 1.45rem;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: #c9a97c;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #140a05;
+      border: 1px solid #6b4220;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f7ebd7;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 180px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: #8a1c1c;
+      border-color: #c94a4a;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Pétales flottants */
+    .petal {
+      position: fixed;
+      top: -20px;
+      border-radius: 150% 0 150% 0;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(45px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .parchment-body { padding: 0 22px; }
+      .scroll-wrapper.open .parchment-body { padding: 36px 22px 44px; }
+      .header-hint h1 { font-size: 2.25rem; }
+      .letter-body p { font-size: 1.35rem; line-height: 1.7; }
+      .letter-salutation { font-size: 2.1rem; }
+      .letter-signature { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="candle-glow"></div>
+
+  <!-- Ta chanson locale (place chanson.mp3 dans le même dossier) -->
+  <audio id="songPlayer" src="chanson.mp3" loop preload="auto"></audio>
+
+  <!-- Barre d'outils visible pour elle -->
+  <div class="toolbar">
+    <button class="btn" id="musicBtn" onclick="toggleMusic()">🎵 Chanson : Off</button>
+    <button class="btn" id="toggleScrollBtn" onclick="toggleScroll()" style="display:none;">📜 Refermer</button>
+  </div>
+
+  <!-- Titre au-dessus du parchemin (4 appuis rapides ouvrent la demande de code secret) -->
+  <div class="header-hint" id="headerHint">
+    <h1>À ma chère Neyha</h1>
+    <p>🎀 Clique sur le sceau de cire rouge pour dérouler notre lettre 🎀</p>
+  </div>
+
+  <!-- Parchemin -->
+  <div class="scroll-wrapper" id="scrollWrapper">
+    <div class="wooden-rod"></div>
+
+    <!-- Sceau de cire avec image découpée en forme de cœur -->
+    <div class="wax-seal-container" onclick="openScroll()" title="Cliquer pour ouvrir la lettre">
+      <div class="wax-seal">
+        <img src="image.png" alt="" class="seal-heart-img" />
+      </div>
+    </div>
+
+    <!-- Corps de la lettre -->
+    <div class="parchment-body">
+      <div class="letter-content">
+        <div class="top-ribbon">🎀 🌸 ❤️ 🧸 ❤️ 🌸 🎀</div>
+        <div class="letter-date" id="displayDate"></div>
+        <div class="letter-salutation" id="displaySalutation"></div>
+        <div class="letter-body" id="displayBody"></div>
+        <div class="ornament">🌸 ❤️ 🧸 🎀 ❤️ 🌸</div>
+        <div class="letter-closing">
+          <p id="displayClosing"></p>
+          <div class="letter-signature" id="displaySignature"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wooden-rod"></div>
+  </div>
+
+  <!-- Éditeur privé (accessible uniquement après saisie du code secret) -->
+  <div class="modal-overlay" id="editorModal">
+    <div class="modal-box">
+      <h2>🪶 Mode édition (Réservé à toi)</h2>
+      <p style="font-size: 12px; color: #c9a97c; margin-bottom: 14px;">
+        Pour que Neyha voie ton texte sur son appareil même hors ligne, colle-le aussi dans <b>letterData</b> dans le fichier HTML avant de l'envoyer.
+      </p>
+
+      <div class="form-group">
+        <label>En-tête / Date poétique</label>
+        <input type="text" id="inputDate" />
+      </div>
+
+      <div class="form-group">
+        <label>Formule d'appel</label>
+        <input type="text" id="inputSalutation" />
+      </div>
+
+      <div class="form-group">
+        <label>Texte de la lettre (sépare les paragraphes par une ligne vide)</label>
+        <textarea id="inputBody"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Formule finale</label>
+        <input type="text" id="inputClosing" />
+      </div>
+
+      <div class="form-group">
+        <label>Ta signature</label>
+        <input type="text" id="inputSignature" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" onclick="closeEditor()">Fermer</button>
+        <button class="btn btn-primary" onclick="applyPreview()">Appliquer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === CODE SECRET POUR TOI SEUL (tu peux le changer) === */
+    const SECRET_CODE = "2026";
+
+    /* === TON TEXTE POUR NEYHA === */
+    let letterData = {
+      date: "À MA CHÈRE NEYHA",
+      salutation: "Ma douce Neyha,",
+      body: `Une lettre écrite avec le cœur, pour celle qui occupe une place unique dans ma vie.
+
+Il y a des choses que les mots ont parfois du mal à exprimer, des sentiments tellement grands qu’aucune phrase ne semble suffisante pour les décrire. Pourtant, aujourd'hui, j'ai décidé de prendre un instant pour écrire ces quelques mots, dans l'espoir de te faire comprendre, à travers chaque phrase, toute l'étendue de l'amour que j'ai pour toi. Je ne sais pas si cette lettre sera à la hauteur de ce que je ressens, mais je sais qu’elle sera écrite avec toute la sincérité de mon cœur.
+
+Depuis que tu occupes une place dans ma vie, tu représentes bien plus qu’une simple personne à mes yeux. Tu es cette pensée qui me traverse l’esprit sans prévenir, ce sourire qui apparaît sur mon visage lorsque je pense à toi et cette personne dont la présence peut rendre une journée ordinaire beaucoup plus belle. Tu as quelque chose de particulier, quelque chose que je ne saurais expliquer, mais que mon cœur reconnaît parfaitement.
+
+Neyha, je veux que tu saches que mon amour pour toi ne se limite pas à de belles paroles, à des compliments ou à de simples déclarations. Je t’aime pour ce que tu es, pour ta personnalité, ton sourire, ton regard, tes qualités, mais aussi pour tes imperfections. Je ne cherche pas une personne parfaite, je veux simplement celle qui est toi, avec tout ce qui te rend unique.
+
+Si je pouvais te faire voir à travers mes yeux, tu comprendrais peut-être à quel point tu es précieuse pour moi. Tu verrais cette fille extraordinaire que j’admire, cette personne que je ne veux pas considérer comme acquise et cette femme avec laquelle j’aimerais construire quelque chose de sincère et de durable.
+
+Je ne te promets pas une histoire sans difficultés, car je sais que l’amour véritable ne signifie pas que tout sera toujours facile. Il y aura certainement des désaccords, des incompréhensions et des moments moins heureux. Mais je veux apprendre à traverser ces moments avec toi. Je veux être capable de t’écouter, de te comprendre, de reconnaître mes erreurs et de faire les efforts nécessaires pour préserver ce que nous avons. Je veux que tu puisses compter sur moi, non seulement lorsque tout va bien, mais aussi lorsque la vie devient un peu plus compliquée.
+
+Je veux être celui qui célèbre tes réussites, qui t’encourage lorsque tu doutes de toi, qui te rappelle ta valeur lorsque tu l’oublies et qui te donne des raisons de sourire même pendant les journées difficiles. Je veux connaître tes rêves, tes ambitions, tes peurs et toutes ces petites choses que tu ne racontes pas forcément à tout le monde.
+
+Je veux partager avec toi des souvenirs que nous regarderons un jour avec nostalgie. Je veux des conversations interminables, des fous rires sans raison, des moments simples qui deviendront précieux simplement parce que nous les aurons vécus ensemble. Je veux découvrir encore davantage la personne que tu es et continuer à tomber amoureux de toutes les petites choses qui font de toi Neyha.
+
+Et si un jour tu te demandes quelle place tu occupes dans mon cœur, souviens-toi de ceci : tu n’es pas simplement une personne que j’aime, tu es une personne que je choisis d’aimer. Une personne pour laquelle j’ai envie de faire des efforts, de devenir meilleur et de construire un avenir.
+
+Je ne veux pas que mes paroles soient seulement belles à lire aujourd’hui. Je veux que mes actes puissent les confirmer demain, après-demain et dans tous les jours qui suivront. Parce que je sais qu’aimer quelqu’un, ce n’est pas seulement lui dire qu’on l’aime, c’est aussi savoir le lui montrer.
+
+Ma chère Neyha, si je devais recommencer cette histoire, avec tout ce que je sais aujourd’hui, mon cœur ferait encore le choix de se tourner vers toi. Car parmi toutes les personnes que la vie peut mettre sur notre chemin, il y en a certaines qui deviennent tout simplement irremplaçables.
+
+Merci d’être toi. Merci pour les moments que nous partageons, pour les sourires que tu m’offres et pour cette place si particulière que tu occupes dans ma vie.
+
+Je ne sais pas exactement ce que l’avenir nous réserve, mais je sais ce que mon cœur souhaite : continuer à t’aimer, te respecter, te rendre heureuse et écrire avec toi une histoire dont nous serons fiers.
+
+Je t’aime, Neyha. Pas seulement pour aujourd’hui, pas seulement pour les beaux moments, mais pour tout ce que tu es et pour tout ce que nous pouvons encore devenir ensemble.
+
+Que cette lettre soit le témoignage d’un sentiment que le temps, les distances et les difficultés ne pourront pas facilement effacer.
+
+Avec tout l’amour, toute la tendresse et toute la sincérité de mon cœur.`,
+      closing: "Éternellement à toi, avec amour et tendresse.",
+      signature: "Ton Willy."
+    };
+    /* === FIN DU TEXTE === */
+
+    function renderLetter() {
+      document.getElementById("displayDate").textContent = letterData.date;
+      document.getElementById("displaySalutation").textContent = letterData.salutation;
+      document.getElementById("displayClosing").textContent = letterData.closing;
+      document.getElementById("displaySignature").textContent = letterData.signature;
+
+      const bodyContainer = document.getElementById("displayBody");
+      bodyContainer.innerHTML = "";
+      const paragraphs = letterData.body.split(/\n\s*\n/);
+      const dividers = ["🌸 ❤️ 🌸", "🧸 🎀 🧸", "❤️ 🌸 ❤️"];
+
+      paragraphs.forEach((text, index) => {
+        if (text.trim()) {
+          const p = document.createElement("p");
+          p.textContent = text.trim();
+          bodyContainer.appendChild(p);
+
+          if (index < paragraphs.length - 1) {
+            const sep = document.createElement("div");
+            sep.className = "cute-divider";
+            sep.textContent = dividers[index % dividers.length];
+            bodyContainer.appendChild(sep);
+          }
+        }
+      });
+    }
+
+    function openScroll() {
+      const wrapper = document.getElementById("scrollWrapper");
+      wrapper.classList.add("open");
+      document.getElementById("headerHint").style.opacity = "0.25";
+      document.getElementById("toggleScrollBtn").style.display = "inline-block";
+    }
+
+    function toggleScroll() {
+      const wrapper = document.getElementById("scrollWrapper");
+      const btn = document.getElementById("toggleScrollBtn");
+      if (wrapper.classList.contains("open")) {
+        wrapper.classList.remove("open");
+        document.getElementById("headerHint").style.opacity = "1";
+        btn.style.display = "none";
+      } else {
+        openScroll();
+      }
+    }
+
+    /* Déclenchement secret : 4 appuis rapides sur le titre */
+    let tapCount = 0;
+    let tapTimer = null;
+
+    function askSecretCode() {
+      const existing = document.getElementById("secretCodeBox");
+      if (existing) existing.remove();
+
+      const overlay = document.createElement("div");
+      overlay.id = "secretCodeBox";
+      overlay.style.cssText =
+        "position:fixed;inset:0;background:rgba(10,5,2,0.85);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;";
+
+      overlay.innerHTML = `
+        <div style="background:#24130a;border:1px solid #8c5a2b;border-radius:14px;padding:22px;max-width:320px;width:100%;color:#f3e2c7;font-family:-apple-system,sans-serif;text-align:center;">
+          <p style="margin-bottom:12px;font-size:15px;">Code secret :</p>
+          <input id="secretCodeInput" type="password" inputmode="numeric" style="width:100%;padding:10px;border-radius:8px;border:1px solid #6b4220;background:#140a05;color:#fff;font-size:16px;text-align:center;margin-bottom:14px;" />
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button id="cancelSecretBtn" class="btn" type="button">Annuler</button>
+            <button id="confirmSecretBtn" class="btn btn-primary" type="button">Valider</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      const input = document.getElementById("secretCodeInput");
+      input.focus();
+
+      document.getElementById("cancelSecretBtn").onclick = () => overlay.remove();
+      document.getElementById("confirmSecretBtn").onclick = () => {
+        const val = input.value;
+        overlay.remove();
+        if (val === SECRET_CODE) {
+          openEditor();
+        }
+      };
+    }
+
+    document.getElementById("headerHint").addEventListener("click", function () {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 1400);
+
+      if (tapCount >= 4) {
+        tapCount = 0;
+        askSecretCode();
+      }
+    });
+
+    function openEditor() {
+      document.getElementById("inputDate").value = letterData.date;
+      document.getElementById("inputSalutation").value = letterData.salutation;
+      document.getElementById("inputBody").value = letterData.body;
+      document.getElementById("inputClosing").value = letterData.closing;
+      document.getElementById("inputSignature").value = letterData.signature;
+      document.getElementById("editorModal").classList.add("active");
+    }
+
+    function closeEditor() {
+      document.getElementById("editorModal").classList.remove("active");
+    }
+
+    function applyPreview() {
+      letterData = {
+        date: document.getElementById("inputDate").value,
+        salutation: document.getElementById("inputSalutation").value,
+        body: document.getElementById("inputBody").value,
+        closing: document.getElementById("inputClosing").value,
+        signature: document.getElementById("inputSignature").value
+      };
+      renderLetter();
+      closeEditor();
+      openScroll();
+    }
+
+    /* Génération des pétales et particules dorées */
+    function createPetals() {
+      const colors = ["rgba(185, 35, 45, 0.55)", "rgba(220, 70, 80, 0.45)", "rgba(235, 185, 95, 0.5)"];
+      for (let i = 0; i < 22; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        const size = Math.random() * 10 + 7;
+        petal.style.width = size + "px";
+        petal.style.height = (size * 0.75) + "px";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.animationDuration = (Math.random() * 8 + 7) + "s";
+        petal.style.animationDelay = (Math.random() * 8) + "s";
+        document.body.appendChild(petal);
+      }
+    }
+
+    /* Lecture / Pause de ta propre chanson */
+    function toggleMusic() {
+      const btn = document.getElementById("musicBtn");
+      const song = document.getElementById("songPlayer");
+
+      if (!song.paused) {
+        song.pause();
+        btn.textContent = "🎵 Chanson : Off";
+      } else {
+        song.play().then(() => {
+          btn.textContent = "🎵 Chanson : On";
+        }).catch(() => {
+          btn.textContent = "🎵 Chanson : Off";
+        });
+      }
+    }
+
+    renderLetter();
+    createPetals();
+  </script>
+</body>
+</html>
+
