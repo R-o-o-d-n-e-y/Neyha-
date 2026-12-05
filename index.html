@@ -161,13 +161,13 @@
       border-right: 1px solid #c79f63;
       overflow: hidden;
       max-height: 22px;
-      transition: max-height 1.8s cubic-bezier(0.22, 1, 0.36, 1), padding 1.2s ease;
+      transition: max-height 2.2s cubic-bezier(0.22, 1, 0.36, 1), padding 1.2s ease;
       padding: 0 48px;
       position: relative;
     }
 
     .scroll-wrapper.open .parchment-body {
-      max-height: 15000px;
+      max-height: 80000px;
       padding: 52px 48px 60px;
     }
 
@@ -458,7 +458,7 @@
     </div>
 
     <!-- Corps de la lettre -->
-    <div class="parchment-body">
+    <div class="parchment-body" id="parchmentBody">
       <div class="letter-content">
         <div class="top-ribbon">🎀 🌸 ❤️ 🧸 ❤️ 🌸 🎀</div>
         <div class="letter-date" id="displayDate"></div>
@@ -522,7 +522,7 @@
     /* === TON TEXTE POUR NEYHA === */
     let letterData = {
       date: "5 décembre 2026",
-      salutation: "À TOI NEYHA,",
+      salutation: "À TOI, NEYHA, MON PLUS BEAU CHOIX. ❤️",
       body: `À celle qui occupe une place dans mon cœur que personne d’autre ne pourrait remplacer.
 
 Mon amour,
@@ -726,15 +726,19 @@ Avec tout l’amour que j’ai pour toi,`,
 
     function openScroll() {
       const wrapper = document.getElementById("scrollWrapper");
+      const parchment = document.getElementById("parchmentBody");
       wrapper.classList.add("open");
+      parchment.style.maxHeight = (parchment.scrollHeight + 200) + "px";
       document.getElementById("headerHint").style.opacity = "0.25";
       document.getElementById("toggleScrollBtn").style.display = "inline-block";
     }
 
     function toggleScroll() {
       const wrapper = document.getElementById("scrollWrapper");
+      const parchment = document.getElementById("parchmentBody");
       const btn = document.getElementById("toggleScrollBtn");
       if (wrapper.classList.contains("open")) {
+        parchment.style.maxHeight = "22px";
         wrapper.classList.remove("open");
         document.getElementById("headerHint").style.opacity = "1";
         btn.style.display = "none";
